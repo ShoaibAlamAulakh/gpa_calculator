@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GPA Calculator by Shoaib Alam</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(270deg, #ff512f, #dd2476, #24c6dc, #514a9d);
+    background-size: 600% 600%;
+    animation: bgMove 10s infinite alternate;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+.box {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 20px;
+    width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    animation: pop 0.8s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+    text-align: center;
+    font-size: 22px;
+    background: linear-gradient(to right, #ff512f, #6a11cb);
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: 5px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 16px;
+    color: #444;
+    margin-bottom: 15px;
+}
+
+.subject {
+    background: linear-gradient(135deg, #fdfbfb, #ebedee);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin: 4px 0;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    background: #f1f1f1;
+    font-size: 14px;
+}
+
+input:focus {
+    background: #e0f7fa;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    background: linear-gradient(to right, #667eea, #764ba2);
+    color: white;
+    font-size: 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.result {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>GPA Calculator</h1>
+<h2>by Shoaib Alam</h2>
+
+<p style="text-align:center; font-size:14px;">
+🎓 4.00 GPA = 80 / 100 Marks
+</p>
+
+<div id="subjects">
+<script>
+for(let i=1;i<=7;i++){
+    document.write(`
+    <div class="subject">
+        <input type="text" placeholder="Subject ${i} Name (Optional)">
+        <input type="number" id="m${i}" placeholder="Marks (out of 100)">
+        <input type="number" id="c${i}" placeholder="Credit Hours (2 to 4)" min="2" max="4">
+    </div>
+    `);
+}
+</script>
+</div>
+
+<button onclick="calculateGPA()">Calculate GPA</button>
+
+<div class="result" id="output"></div>
+
+<div class="footer">
+✨ Designed by Shoaib Alam
+</div>
+
+</div>
+
+<script>
+function calculateGPA() {
+    let totalPoints = 0;
+    let totalCredits = 0;
+
+    for(let i=1;i<=7;i++){
+        let marks = parseFloat(document.getElementById("m"+i).value);
+        let credits = parseFloat(document.getElementById("c"+i).value);
+
+        if(!isNaN(marks) && !isNaN(credits)){
+            if(credits < 2 || credits > 4){
+                alert("Credit hours must be between 2 and 4");
+                return;
+            }
+
+            let gpa = (marks / 80) * 4;
+            if(gpa > 4) gpa = 4;
+
+            totalPoints += gpa * credits;
+            totalCredits += credits;
+        }
+    }
+
+    if(totalCredits === 0){
+        document.getElementById("output").innerHTML =
+        "Please enter at least one subject.";
+        return;
+    }
+
+    let finalGPA = totalPoints / totalCredits;
+    document.getElementById("output").innerHTML =
+    "🎯 Your GPA is: " + finalGPA.toFixed(2);
+}
+</script>
+
+</body>
+</html>
